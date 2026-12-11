@@ -64,7 +64,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#3" class="md-skip">
+        <a href="#web-3" class="md-skip">
           Перейти к содержанию
         </a>
       
@@ -267,6 +267,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#31-django-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 3.1 — Django ORM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-drf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 3.2 — DRF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -281,7 +303,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск
+        Запуск и проверка
       
     </span>
   </a>
@@ -388,6 +410,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#31-django-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 3.1 — Django ORM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#32-drf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 3.2 — DRF
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -402,7 +446,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Запуск
+        Запуск и проверка
       
     </span>
   </a>
@@ -426,16 +470,20 @@
 
 
 
-<h1 id="3">Лабораторная работа 3 — «Аэропорт»</h1>
-<p>Вариант 14. Реализовано REST API аэропорта на Django REST Framework и PostgreSQL.</p>
+<h1 id="web-3">Web-прога — лабораторная работа 3</h1>
+<p>Вариант 14 — «Аэропорт». Проект включает практики Django ORM и DRF, а также лабораторное API аэропорта на Django REST Framework и PostgreSQL.</p>
 <h2 id="_1">Схема БД</h2>
-<p>Схема согласована. <a href="er-%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82.png">ER-схема PNG</a> и <a href="er-%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B0%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82.svg">SVG</a>. Описание сущностей, связей и ключевых частей реализации находится в <a href="schema-for-approval/">модели БД</a>.</p>
+<p>Схема согласована. <a href="model-idef1x-airport.png">ER-схема PNG</a> и <a href="model-idef1x-airport.svg">SVG</a>. Описание сущностей, связей и ключевых частей реализации находится в <a href="schema-for-approval/">модели БД</a>.</p>
+<h2 id="31-django-orm">Практика 3.1 — Django ORM</h2>
+<p>Приложение <code>garage</code> реализует водителей, удостоверения, автомобили и M:N через <code>Ownership</code>. Файл <code>garage/seed_data.py</code> создаёт 7 водителей, 6 машин и связи владения; у каждого водителя есть удостоверение и от 1 до 3 автомобилей. В <code>garage/queries.py</code> собраны фильтры по <code>related_name</code>, выборки через отношения, агрегации, аннотации <code>Count</code>/<code>Max</code>, группировка и сортировка с <code>distinct()</code>. Endpoint практических запросов возвращает результаты каждого задания.</p>
+<h2 id="32-drf">Практика 3.2 — DRF</h2>
+<p>Приложение <code>warriors</code> реализует игровой справочник: расы (человек, эльф, дворф, орк), уровни воинов, фэнтезийные профессии и навыки. Связи навыков хранят уровень владения в <code>SkillOfWarrior</code>. <code>WarriorSerializer</code> принимает <code>profession_id</code> и <code>skill_ids</code>, а в ответе показывает связанные объекты. Навыки можно получить или создать через отдельный APIView. URL и поля запросов находятся на странице <a href="api/">API</a>.</p>
 <h2 id="_2">Лабораторная работа — аэропорт</h2>
 <p>Приложение <code>airport</code> содержит организации, марки и типы самолётов, маршруты, борта, рейсы, транзитные остановки, работников и назначения экипажа с допусками. Реализованы CRUD, вложенные ответы для связей 1:N/M:N и запросы аналитики варианта. Для парных и зависимых сущностей используются составные первичные ключи Django 5.2.</p>
 <p>Все аэропортовые API требуют токен. Эндпоинты и примеры запросов описаны в разделе <a href="api/#airport-api">API аэропорта</a>.</p>
 <p>Для ручного просмотра данных в админке или API заполните БД демонстрационным набором: <code>python manage.py seed_airport_demo</code>.</p>
-<h2 id="_3">Запуск</h2>
-<p>Создайте виртуальное окружение Python 3.12, установите зависимости из <code>requirements.txt</code>, скопируйте <code>.env.example</code> в <code>.env</code>, запустите PostgreSQL через Docker Compose, затем выполните <code>python manage.py migrate</code> и <code>python manage.py runserver</code>.</p>
+<h2 id="_3">Запуск и проверка</h2>
+<p>Создайте виртуальное окружение Python 3.12, установите зависимости из <code>requirements.txt</code>, скопируйте <code>.env.example</code> в <code>.env</code>, запустите PostgreSQL через Docker Compose, затем выполните <code>python manage.py migrate</code> и <code>python manage.py runserver</code>. Тесты запускаются отдельно на SQLite командой <code>python manage.py test --settings=config.test_settings</code>; сервер при этом не нужен.</p>
 
 
 

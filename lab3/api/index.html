@@ -345,6 +345,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 3.2 — воины
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-django-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 3.1 — Django ORM
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -467,6 +489,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 3.2 — воины
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#31-django-orm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практика 3.1 — Django ORM
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -484,7 +528,7 @@
 
 
 
-<h1 id="api">API аэропорта</h1>
+<h1 id="api">API</h1>
 <p>Для защищённых endpoints передавайте токен в заголовке <code>Authorization: Token &lt;key&gt;</code>. Получить токен можно через Djoser: <code>POST /auth/token/login/</code> с <code>username</code> и <code>password</code>. Базовая страница API аэропорта: <code>/api/airport/</code>.</p>
 <p><a id="airport-api"></a></p>
 <h2 id="_1">Лабораторная работа — аэропорт</h2>
@@ -662,6 +706,78 @@
 </tr>
 </tbody>
 </table>
+<h2 id="32">Практика 3.2 — воины</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET, POST</td>
+<td><code>/api/warriors/</code></td>
+<td>Список с вложенной профессией и навыками; создание</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/api/warriors/{id}/</code></td>
+<td>Просмотр, изменение, удаление</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/api/skills/</code></td>
+<td>Список навыков и создание через APIView</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/skills/{id}/</code></td>
+<td>Просмотр навыка</td>
+</tr>
+</tbody>
+</table>
+<p>Для создания и редактирования воина передавайте <code>profession_id</code> и список <code>skill_ids</code>; в GET-ответах профессия и навыки возвращаются вложенными объектами.</p>
+<p>Демо-данные (профессии, навыки, 5 воинов и их уровни владения навыками) загружаются командой <code>python manage.py seed_warriors_demo</code>.</p>
+<h2 id="31-django-orm">Практика 3.1 — Django ORM</h2>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>URL</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET, POST</td>
+<td><code>/api/garage/drivers/</code></td>
+<td>Список/создание водителей</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/api/garage/drivers/{id}/</code></td>
+<td>Nested GET и CRUD водителя</td>
+</tr>
+<tr>
+<td>GET, POST</td>
+<td><code>/api/garage/cars/</code></td>
+<td>Список/создание автомобилей</td>
+</tr>
+<tr>
+<td>GET, PUT, PATCH, DELETE</td>
+<td><code>/api/garage/cars/{id}/</code></td>
+<td>Nested GET и CRUD автомобиля</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/api/garage/practice-queries/</code></td>
+<td>Учебные ORM-запросы</td>
+</tr>
+</tbody>
+</table>
+<p>Последний endpoint возвращает результаты всех заданий практики: фильтры по марке/имени/цвету/году, удостоверение выбранного примера водителя, агрегаты, группировку и сортировку с <code>distinct()</code>.</p>
 
 
 
